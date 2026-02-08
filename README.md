@@ -1,40 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+To Do Application
 
-## Getting Started
+Project Overview
+This is a Next.js-based Todo Application — a full-featured task management tool that allows users to create, edit, and delete todo items in a web interface. It's a React-based application demonstrating fundamental CRUD operations and state management.
 
-First, run the development server:
+Tech Stack
+Framework: Next.js 16.1.6 (React framework)
+UI Library: React 19.2.3
+Styling: Inline CSS (for styling, no CSS-in-JS libraries)
+Development: Node.js with npm scripts
+Code Quality: ESLint for linting
+Config: JavaScript module system (jsconfig.json for path aliasing)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Key Features
+Create: Users can add new todo items via an input field and "ADD" button
+Read: Display all todos in a list with proper formatting
+Update: Edit existing todos by clicking the "Edit" button and updating the item
+Delete: Remove todos from the list with a "Delete" button
+Dynamic Placeholders: Input field shows different text based on whether editing or adding
+Technical Implementation
+State Management:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Uses React useState hook to manage three pieces of state:
+userInput: stores the current input value
+list: stores array of todo items (each with id and value)
+editIndex: tracks which item is being edited
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+Core Functionality:
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+updateInput(): Handles input field changes
+handleAction(): Toggles between adding new items and editing existing ones
+deleteItem(): Removes items by filtering based on unique ID
+startEdit(): Prepares an item for editing by populating input and setting edit mode
+Key Implementation Details:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+Uses Math.random() for unique IDs (note: could be improved with UUID library for production)
+Filters list by ID for deletion, not index (better practice)
+Uses array mapping for updates to preserve immutability
+Inline styling for responsive UI
+Conditional rendering for empty state message
+Interview Talking Points
+State Management: "I used React hooks to manage component state, keeping the application logic simple and maintainable"
+CRUD Operations: "Demonstrates all four CRUD operations efficiently"
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Best Practices: "Used unique IDs instead of indexes for stability, and spread operators for immutable state updates"
 
-## Learn More
+Potential Improvements: "In production, I'd:
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Add localStorage persistence
+Replace Math.random() with UUID
+Extract components (TodoItem, TodoInput)
+Add TypeScript for type safety
+Implement proper styling system (CSS modules or styled-components)
+Add form validation
+Separate concerns with custom hooks"
+Learning Context: "This project helped me understand React fundamentals like hooks, state management, conditional rendering, and event handling in a real-world CRUD application"
